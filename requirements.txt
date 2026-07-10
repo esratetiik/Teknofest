@@ -1,0 +1,26 @@
+# Yarışma makinesi İNTERNETSİZ olduğu için bunları ÖNCEDEN indirip kur.
+# torch/torchvision sürümünü RTX 3050 CUDA sürümüne göre seç.
+numpy>=1.24
+opencv-python>=4.8
+scipy>=1.10
+requests>=2.31
+torch>=2.1
+torchvision>=0.16
+kornia>=0.7.2        # LoFTR / DISK / LightGlue matcher'ları buradan gelir
+
+# DINOv2 ağırlıkları torch.hub üzerinden gelir; ÖNCEDEN indirilip cache'lenmeli:
+#   python -c "import torch; torch.hub.load('facebookresearch/dinov2','dinov2_vits14')"
+# Sonra yarışmada source='local' ile offline yükle.
+#
+# ELoFTR / XoFTR / MINIMA kullanacaksan (çapraz-modalite için önerilir):
+#   ilgili repoları klonla + ağırlıkları indir, matcher.py > ExternalDetectorFreeMatcher'a bağla.
+
+# --- XoFTR (kind="xoftr", termal↔RGB) ---
+# İki kurulum yolu (offline: ikisinde de ağırlıkları ÖNCEDEN indir):
+#   A) repo backend (xoftr.backend="repo"):
+#      git clone https://github.com/OnderT/XoFTR third_party/XoFTR
+#      # ağırlık: weights_xoftr_640.ckpt (Google Drive, repo README'de link)
+#      # -> config.matcher.xoftr.repo_path ve .ckpt yollarını ayarla
+#   B) imm backend (xoftr.backend="imm"):
+#      pip install image-matching-models
+#      # get_matcher("xoftr", pretrained_size=640/840); ağırlığı cache'le
